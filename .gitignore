@@ -1,0 +1,21 @@
+# Safety net: never commit raw data, weights, or secrets
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.jsonl
+*.json
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*gold*
+*crops*
+*_sample/
+*.env
+*secret*
+*credential*
+*.key
+__pycache__/
+*.pyc
+.venv*/
