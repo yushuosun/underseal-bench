@@ -18,10 +18,18 @@ A **data‑requirement bound** (`n ≥ ln δ / ln(1−α)`) turns "we need more 
 ```
 paper/PAPER.md     # the manuscript (v1.1)
 code/              # methodology + evaluation scripts (see MANIFEST.md)
+REPRODUCE.md       # what can and cannot be reproduced from this repo, and how
+requirements.txt   # environment
 DATASHEET.md       # UnderSeal-Bench datasheet
 MANIFEST.md        # what is / is NOT included, and why
 LICENSE            # MIT (code + docs)
 ```
+
+**Start with `REPRODUCE.md`.** It states the reproduction bound honestly: one
+tier runs with nothing but this repository, one runs on your own corpus in the
+documented formats, and the manuscript's headline numbers are *not* re-derivable
+here because the evaluation data is withheld. All data paths come from
+environment variables; there are no defaults pointing at a local machine.
 
 The `code/` scripts are the reproducibility artifacts for the evaluation protocol: the official exact‑block eval replication (`_eval_official_faithful.py`), the same‑set dual‑caliber comparison (`_eval_calibers.py`), the cross‑engine consensus (`_consensus_b.py`, `_consensus_b2.py`), the multi‑view recognition (`_mv_crop.py`, `_mv_ocr_rec.py`, `_mv_analyze.py`), the red‑channel front‑end (`make_redch.py`), the PP‑OCRv6 runner/eval (`_run_ppocrv6.py`, `_eval_ppocrv6.py`), and the citation audit (`_cite_audit.py`).
 

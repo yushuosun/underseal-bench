@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 引用核验:从 PAPER_v1.md References 提 arxiv ID,查 arxiv API 真实标题(自己查,不走DeepSeek后端)
-import re, urllib.request, sys
+import os, re, urllib.request, sys
 import xml.etree.ElementTree as ET
-paper = open("E:/per/LEARNING/AI_ra/stamp/MLLM/out/PAPER_v1.md", encoding="utf-8").read()
+paper_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "paper", "PAPER.md")
+paper = open(paper_path, encoding="utf-8").read()
 refs = paper.split("## References")[-1]
 ids = sorted(set(re.findall(r'\b(\d{4}\.\d{4,5})\b', refs)))
 print("References 中 arxiv IDs:", len(ids))

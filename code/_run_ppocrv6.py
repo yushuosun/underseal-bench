@@ -3,8 +3,11 @@
 # PP-OCRv6_medium 全量跑 eval_50 → 每页 {stem}.json = [{bbox:[x1,y1,x2,y2], text}]
 import sys, os, json, glob
 from paddleocr import PaddleOCR
-OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "E:/per/LEARNING/comp/_ppocrv6_pred"
-IMG_DIR = sys.argv[2] if len(sys.argv) > 2 else "E:/per/LEARNING/AI_ra/stamp/data/eval_50(2)/eval_50/title_in_seal/images"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import require_path
+OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "_ppocrv6_pred"
+IMG_DIR = require_path("UNDERSEAL_EVAL50_IMG", "eval_50 image directory",
+                      sys.argv[2] if len(sys.argv) > 2 else None)
 os.makedirs(OUT_DIR, exist_ok=True)
 ocr = PaddleOCR(text_detection_model_name="PP-OCRv6_medium_det",
                 text_recognition_model_name="PP-OCRv6_medium_rec",

@@ -7,6 +7,8 @@
 # GT: eval_50.jsonl(官方). 输出 overall + 章下子集, 各给"逐图均值"(官方headline)与"池化"两种.
 import sys, os, json, re, argparse
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import require_path
 def normalize_text(text):
     if not text: return ""
     text=re.sub(r'\s+','',text)
@@ -36,9 +38,10 @@ def under_seal(bbox,seals):
             if ta>0 and inter/ta>0.05: return True
     return False
 ap=argparse.ArgumentParser()
-ap.add_argument('--gt',default="E:/per/LEARNING/AI_ra/stamp/data/eval_50(2)/eval_50/title_in_seal/eval_50.jsonl")
+ap.add_argument('--gt', default='')
 ap.add_argument('--pagedir',default=''); ap.add_argument('--blocks',default='')
 a=ap.parse_args()
+a.gt=require_path('UNDERSEAL_EVAL50_GT','eval_50 ground-truth jsonl',a.gt)
 # 读官方GT
 gt={}
 for ln in open(a.gt,encoding='utf-8'):

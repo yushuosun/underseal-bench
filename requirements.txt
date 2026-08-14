@@ -1,0 +1,17 @@
+# Tier T1 (citation audit) and all scoring scripts.
+# Everything else in code/ is standard library.
+numpy>=1.24
+
+# Tier T2 inference backends. Install only if you are running OCR yourself;
+# the scoring and analysis scripts do not import these.
+#
+#   pillow>=10.0
+#   torch>=2.1
+#   transformers>=4.45
+#   mineru-vl-utils
+#   paddleocr>=3.0
+#
+# Versions are given as floors, not pins: this repository ships no evaluation
+# data, so a pinned lockfile would imply a bit-exact replication that is not
+# available here anyway. If you need determinism for your own corpus, pin these
+# yourself and record the pins next to your results.

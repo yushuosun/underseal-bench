@@ -5,7 +5,7 @@ from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 from mineru_vl_utils import MinerUClient
 from mineru_vl_utils.mineru_client import MinerUSamplingParams
-M="os.environ.get("MINERU_MODEL_PATH","MinerU2.5-Pro-1.2B")"
+M=os.environ.get("MINERU_MODEL_PATH","MinerU2.5-Pro-1.2B")
 CD,OUT=sys.argv[1],sys.argv[2]
 model=AutoModelForImageTextToText.from_pretrained(M,torch_dtype=torch.bfloat16,device_map='cuda',trust_remote_code=True).eval()
 proc=AutoProcessor.from_pretrained(M,trust_remote_code=True,use_fast=True)

@@ -4,7 +4,9 @@
 # 用法: python _eval_ppocrv6.py <pagedir>
 import sys, os, json, re
 import numpy as np
-GT = "E:/per/LEARNING/AI_ra/stamp/data/eval_50(2)/eval_50/title_in_seal/eval_50.jsonl"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import require_path
+GT = require_path("UNDERSEAL_EVAL50_GT", "eval_50 ground-truth jsonl")
 def norm(t):
     if not t: return ""
     t = re.sub(r'\s+', '', t)
